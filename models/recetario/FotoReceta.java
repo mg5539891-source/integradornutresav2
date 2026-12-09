@@ -1,11 +1,13 @@
-package models.recetario;
 package com.sazon.recetario.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.util.UUID;
 
@@ -26,14 +28,23 @@ public class FotoReceta {
     @Column(name = "es_portada", nullable = false)
     private Boolean esPortada;
 
+    @ManyToOne
+    @JoinColumn(name = "id_receta", nullable = false)
+    @JsonBackReference(value = "receta-fotoreceta")
+    private Receta receta;
+
+    // Constructor vacío requerido por JPA
     public FotoReceta() {
     }
 
+    // Constructor con atributos simples
     public FotoReceta(String url, String descripcion, Boolean esPortada) {
         this.url = url;
         this.descripcion = descripcion;
         this.esPortada = esPortada;
     }
+
+    // Getters y setters
 
     public UUID getId() {
         return id;
@@ -65,5 +76,13 @@ public class FotoReceta {
 
     public void setEsPortada(Boolean esPortada) {
         this.esPortada = esPortada;
+    }
+
+    public Receta getReceta() {
+        return receta;
+    }
+
+    public void setReceta(Receta receta) {
+        this.receta = receta;
     }
 }
