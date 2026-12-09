@@ -14,4 +14,6 @@ public interface IFotoRecetaRepositorio extends JpaRepository<FotoReceta, UUID> 
     Optional<FotoReceta> findByRecetaIdAndEsPortadaTrue(UUID idReceta);
 
     List<FotoReceta> findByDescripcionContainingIgnoreCase(String texto);
+
+    boolean existsByRecetaIdAndEsPortadaTrue(UUID idReceta);
 }

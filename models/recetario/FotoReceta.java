@@ -1,4 +1,4 @@
-package com.sazon.recetario.models;
+package models.recetario;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Column;
